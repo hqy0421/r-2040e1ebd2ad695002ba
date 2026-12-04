@@ -31,6 +31,7 @@ func New(store *ledger.Store) http.Handler {
 	a.researchRoutes(mux)
 	a.editorialRoutes(mux)
 	a.exportRoutes(mux)
+	a.rangeRoutes(mux)
 	mux.HandleFunc("POST /v1/reference-register", a.referenceRegister)
 	mux.HandleFunc("POST /v1/reference-register/csv", func(w http.ResponseWriter, r *http.Request) {
 		r.SetPathValue("format", "csv")

@@ -17,7 +17,7 @@ import (
 func main() {
 	if len(os.Args) > 1 {
 		switch os.Args[1] {
-		case "audit-ledger", "review-register", "build-dossier", "explain-case":
+		case "audit-ledger", "review-register", "build-dossier", "explain-case", "review-ranges", "range-review":
 			if err := runReview(os.Args[1:], os.Stdin, os.Stdout, os.Stderr); err != nil {
 				log.Fatal(err)
 			}

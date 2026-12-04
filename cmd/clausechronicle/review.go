@@ -94,6 +94,8 @@ func runReview(args []string, in io.Reader, out, errOut io.Writer) error {
 			return dossierCommand(snapshot, options.format, in, dst)
 		case "explain-case":
 			return explainCommand(snapshot, options.format, in, dst)
+		case "review-ranges", "range-review":
+			return rangeCommand(snapshot, options.format, in, dst)
 		default:
 			return fmt.Errorf("unknown report %q", action)
 		}
